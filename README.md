@@ -1,5 +1,5 @@
 # phatbeast
-A Pi Playlist Player using MPD, MPC and Python with Flask and Tornado. <br> This is the web facet for phat-beatiful.
+A Pi Playlist Player using MPD, MPC and Python with Cava,Flask and Tornado. <br> This is the web facet for phat-beatiful.
 Install Dietpi Os and the following software: <br> 
 <image width="536" height="267" alt="i hate github" src="https://github.com/user-attachments/assets/8ecf61ee-ca2b-49a8-8ffa-ae65dbb4d93b"/> <br>
 Squeezelite, Dietpi Dashboard, RPI Monitor and Wiring Pi may be overkill, but at least use Nginx, MPD (don't forget to install MPC afterwards from command line), CAVA, Alsa, and the Python libraries. <br>

@@ -7,7 +7,7 @@ Squeezelite, Dietpi Dashboard, RPI Monitor and Wiring Pi may be overkill, but at
 
 <img width="523" height="340" alt="Screenshot 2026-12-10card2" src="https://github.com/user-attachments/assets/a1e57a59-b889-44d5-a708-0c9d14ca2ff8" width="40%"/>
 <br>
-<img width="581" height="367" alt="Screenshot 2026-12-10card3" src="https://github.com/user-attachments/assets/7d50e4de-8550-4a20-9d51-7aca20488c6f" width="40%"/> <img width="1073" height="523" alt="Screenshot 2026-12-10v7" 
+<img width="581" height="367" alt="Screenshot 2026-12-10card3" src="https://github.com/user-attachments/assets/7d50e4de-8550-4a20-9d51-7aca20488c6f" width="40%"/> <br> 
 Tested on both Dietpi and Raspberry pi OS. Will work on both platforms, but if you are using additional clients, such as squeezelite or another MPD client, use Dietpi as you will find resource conflicts and slower boot times with Raspberry Pi OS.  If you have a large music collection, use a database backend such as SQL lite, or Maria DB.<br>
 No need to git clone, just copy the .py file to a local folder and run from there.
   

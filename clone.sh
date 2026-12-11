@@ -9,3 +9,4 @@ mv /etc/asound.conf /etc/oldasound.conf.bak
 cd configs
 cp asound.conf /etc/asound.conf
 git push origin main   
+done

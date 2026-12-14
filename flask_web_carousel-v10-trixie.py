@@ -158,7 +158,7 @@ HTML_PAGE = """
     transition: background-color 0.2s;
   }
   .dot.active {
-    background-color: #e0e0e0;
+    background-color: #0dcaf0;
   }
   .album-frame {
     width: 185px;
@@ -227,7 +227,7 @@ HTML_PAGE = """
 <!-- Top Bar -->
 <div class="w3-bar w3-theme-d4 w3-padding-small" style="border-bottom:1px solid #262626;">
   <button onclick="w3_open()" class="w3-bar-item w3-button w3-large w3-hover-dark-grey"><i class="fa fa-bars"></i></button>
-  <span class="w3-bar-item" style="font-family:'Bungee Shade',cursive;font-size:1.35rem;letter-spacing:1px;">PHATBEAsT</span>
+  <span class="w3-bar-item w3-animate-right" style="font-family:'Bungee Shade',cursive;font-size:1.35rem;letter-spacing:1px;">PHATBEAsT</span>
 </div>
 
 <!-- Maximized Jumbotron Carousel -->
@@ -254,7 +254,7 @@ HTML_PAGE = """
         <div class="noir-card">
           <h4>2. Pick a Station or Track</h4>
           <select id="itemBox" class="noir-select" size="7"></select>
-          <button class="w3-button w3-block w3-light-grey w3-hover-white w3-round-large w3-margin-top" onclick="playSelection()" style="font-weight:700;letter-spacing:0.5px;">
+          <button class="w3-button w3-block w3-light-grey w3-hover-cyan w3-round-large w3-margin-top" onclick="playSelection()" style="font-weight:700;letter-spacing:0.5px;">
             &#9654; PLAY SELECTION
           </button>
         </div>
@@ -285,7 +285,7 @@ HTML_PAGE = """
             <i class="fa fa-volume-up w3-margin-bottom w3-text-light-grey" style="font-size:64px;"></i>
           </div>
           <div>
-            <button class="w3-button w3-small w3-dark-grey w3-hover-light-grey w3-round" onclick="control('vol_down')">&#128265; Volume -10</button>
+            <button class="w3-button w3-small w3-dark-grey w3-hover-black w3-round" onclick="control('vol_down')">&#128265; Volume -10</button>
             <button class="w3-button w3-small w3-dark-grey w3-hover-light-grey w3-round" onclick="control('vol_up')">&#128266; Volume +10</button>
           </div>
         </div>

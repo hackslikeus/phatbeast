@@ -8,7 +8,7 @@ Type=simple
 User=pi
 Environment=TERM=xterm
 WorkingDirectory=/home/pi/phatbeast
-ExecStart=/home/pi/gktest/bin/python3 /home/pi/phatbeast/flask_web_carousel-v10-trixie.py
+ExecStart=/home/pi/[MY_VENV]/bin/python3 /home/pi/phatbeast/flask_web_carousel-v10-trixie.py
 Restart=always
 RestartSec=3
 

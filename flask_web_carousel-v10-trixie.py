@@ -254,7 +254,7 @@ HTML_PAGE = """
         <div class="noir-card">
           <h4>2. Pick a Station or Track</h4>
           <select id="itemBox" class="noir-select" size="7"></select>
-          <button class="w3-button w3-block w3-light-grey w3-hover-cyan w3-round-large w3-margin-top" onclick="playSelection()" style="font-weight:700;letter-spacing:0.5px;">
+          <button class="w3-button w3-block w3-info w3-hover-cyan w3-round-large w3-margin-top" onclick="playSelection()" style="font-weight:700;letter-spacing:0.5px;">
             &#9654; PLAY SELECTION
           </button>
         </div>
@@ -273,7 +273,7 @@ HTML_PAGE = """
           </div>
           <div>
             <button class="w3-button w3-small w3-dark-grey w3-hover-light-grey w3-round" onclick="control('prev')">&#9194; PREV</button>
-            <button class="w3-button w3-small w3-light-grey w3-hover-white w3-round" onclick="control('toggle')" style="font-weight:700;">PLAY &#9199; PAUSE</button>
+            <button class="w3-button w3-small w3-info w3-hover-cyan w3-round" onclick="control('toggle')" style="font-weight:700;">PLAY &#9199; PAUSE</button>
             <button class="w3-button w3-small w3-dark-grey w3-hover-light-grey w3-round" onclick="control('next')">&#9193; NEXT</button>
           </div>
         </div>

@@ -1,0 +1,16 @@
+[Unit]
+Description=PhatBeast MPD Web Player & Visualizer
+After=network.target mpd.service
+Requires=mpd.service
+
+[Service]
+Type=simple
+User=pi
+Environment=TERM=xterm
+WorkingDirectory=/home/pi/phatbeast
+ExecStart=/home/pi/gktest/bin/python3 /home/pi/phatbeast/flask_web_carousel-v10-trixie.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

@@ -6,7 +6,7 @@ After=network.target mpd.service
 Type=simple
 User=pi
 WorkingDirectory=/home/pi/phatbeast
-ExecStart=/home/pi/my_venv/bin/python3 /home/pi/phatbeast/flask_web_carousel-v9.py
+ExecStart=/home/pi/MY_VENV/bin/python3 /home/pi/phatbeast/flask_web_carousel-v*.py
 Restart=always
 RestartSec=3
 

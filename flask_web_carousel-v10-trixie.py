@@ -5,6 +5,7 @@ import time
 import urllib.parse
 import urllib.request
 import json
+import socket
 from flask import Flask, Response, jsonify, redirect, render_template_string, request, url_for
 
 app = Flask(__name__)
@@ -201,22 +202,27 @@ HTML_PAGE = """
 <body>
 
 <!-- Slide-in Sidebar Navigation -->
-<nav class="w3-sidebar w3-bar-block w3-card w3-top w3-xlarge w3-animate-left w3-theme-d2" style="display:none;z-index:4;width:280px;max-width:80%;" id="mySidebar">
-  <button onclick="w3_close()" class="w3-bar-item w3-button w3-large w3-theme-l1 w3-right-align">Close &times;</button>
-  <div class="w3-container w3-padding-12">
-    <h4><i class="fa fa-power-off"></i> System Power</h4>
-    <p class="w3-small">Select an action for audio playing Pi:</p>
-    <form action="/control/shutdown" method="post" class="w3-margin-bottom">
-      <button type="submit" class="w3-button w3-block w3-red w3-round w3-padding-large">
+<nav class="w3-sidebar w3-bar-block w3-card w3-top w3-animate-left w3-theme-d2" style="display:none;z-index:4;width:280px;max-width:85%;" id="mySidebar">
+  <button onclick="w3_close()" class="w3-bar-item w3-button w3-medium w3-theme-l1 w3-right-align" style="padding:6px 12px;">Close &times;</button>
+  <div class="w3-container" style="padding:8px 14px;">
+    <h5 style="margin:4px 0 8px 0;"><i class="fa fa-power-off"></i> System Power</h5>
+
+    <!-- Hostname & IP Info Box -->
+    <div style="background:#141414;border:1px solid #3c3c3c;border-radius:6px;padding:8px 10px;margin-bottom:10px;font-size:14px;line-height:1.45;color:#e0e0e0;">
+      <div>My hostname is <strong style="color:#0dcaf0;">{{ hostname }}</strong></div>
+      <div>My IP is <strong style="color:#0dcaf0;">{{ ip_address }}</strong></div>
+    </div>
+    <form action="/control/shutdown" method="post" style="margin-bottom:16px;">
+      <button type="submit" class="w3-button w3-block w3-red w3-round w3-md" style="padding:7px 12px;font-weight:600;">
         <i class="fa fa-power-off"></i> Shutdown
       </button>
     </form>
-    <form action="/control/reboot" method="post" class="w3-margin-bottom">
-      <button type="submit" class="w3-button w3-block w3-amber w3-round w3-padding-large">
+    <form action="/control/reboot" method="post" style="margin-bottom:16px;">
+      <button type="submit" class="w3-button w3-block w3-amber w3-round w3-md" style="padding:7px 12px;font-weight:600;">
         <i class="fa fa-refresh"></i> Reboot
       </button>
     </form>
-    <button type="button" onclick="w3_close()" class="w3-button w3-block w3-grey w3-round w3-padding-large">
+    <button type="button" onclick="w3_close()" class="w3-button w3-block w3-grey w3-round w3-md" style="padding:7px 12px;font-weight:600;">
       Cancel
     </button>
   </div>
@@ -702,9 +708,33 @@ def fetch_station_logo(station_name):
   return logo_url
 
 
+def get_network_info():
+  """Return the Pi's hostname and primary LAN IP address."""
+  hostname = socket.gethostname()
+  ip_address = "Unavailable"
+  try:
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
+      s.connect(("8.8.8.8", 80))
+      ip_address = s.getsockname()[0]
+  except Exception:
+    try:
+      out = subprocess.check_output(["hostname", "-I"], text=True).strip()
+      if out:
+        ip_address = out.split()[0]
+    except Exception:
+      pass
+  return hostname, ip_address
+
+
 @app.route("/")
 def index():
-  return render_template_string(HTML_PAGE, playlists=get_playlists())
+  hostname, ip_address = get_network_info()
+  return render_template_string(
+      HTML_PAGE,
+      playlists=get_playlists(),
+      hostname=hostname,
+      ip_address=ip_address,
+  )
 
 
 @app.route("/api/cava_stream")

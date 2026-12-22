@@ -13,5 +13,5 @@ No need to git clone, just copy the .py file to a local folder and run from ther
 For the reboot and shutdown commands to function:  A rule is needed for the reboot and shutdown commands to do their thing: <br>
 ```bash 
 echo 'pi ALL=(ALL) NOPASSWD: /sbin/shutdown, /sbin/reboot' | sudo tee /etc/sudoers.d/pi-shutdown
-sudo chmod 440 /etc/sudoers.d/pi-shutdown ```
+sudo chmod 440 /etc/sudoers.d/pi-shutdown 
    

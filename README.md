@@ -3,8 +3,7 @@ A Pi Playlist Player written in python using MPD, MPC, Cava, Nginx, Flask and To
 **Instructions:**  Install Dietpi Os and the following software: <br> 
 <image width="536" height="267" alt="i hate github" src="https://github.com/user-attachments/assets/8ecf61ee-ca2b-49a8-8ffa-ae65dbb4d93b"/> <br>
 Squeezelite, Dietpi Dashboard, RPI Monitor and Wiring Pi may be overkill, but at least use Nginx, MPD (don't forget to install MPC afterwards from command line), <br>
-```apt install mpc  
-```<br>
+
 CAVA, Alsa, and the Python libraries. <br>
 <img width="563" height="346" alt="Screenshot 2026-12-10card1" src="https://github.com/user-attachments/assets/d5198699-8052-48f8-aa91-9f98b3debfd2"/> <br>
 Visit the configs folder for suggestions on how to configure /etc/asound.conf, cava and /etc/mpd.conf. <br>

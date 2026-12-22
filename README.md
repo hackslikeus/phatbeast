@@ -10,5 +10,6 @@ Visit the configs folder for suggestions on how to configure /etc/asound.conf, c
 <img width="581" height="367" alt="Screenshot 2026-12-10card3" src="https://github.com/user-attachments/assets/7d50e4de-8550-4a20-9d51-7aca20488c6f"/> <br> 
 Tested on both Dietpi and Raspberry pi OS. Will work on both platforms, but if you are using additional clients, such as squeezelite or another MPD client, use Dietpi as you will find resource conflicts and slower boot times with Raspberry Pi OS.  If you have a large music collection, use a database backend such as SQL lite, or Maria DB.<br>
 No need to git clone, just copy the .py file to a local folder and run from there. <br>  On dietpi-software - Cava install, you will be asked how to handle startup - choose **Cancel**: the python script will initiate.
-  
+A rule is needed for the reboot and shutdown commands to do their thing:   '''echo 'pi ALL=(ALL) NOPASSWD: /sbin/shutdown, /sbin/reboot' | sudo tee /etc/sudoers.d/pi-shutdown
+sudo chmod 440 /etc/sudoers.d/pi-shutdown '''
    
